@@ -1,0 +1,89 @@
+[
+  {
+    "nodes": [
+      {"id": 0, "name": "api-gateway", "type": "api", "features": [0.1, 0.2, 0.3]},
+      {"id": 1, "name": "user-service", "type": "compute", "features": [0.2, 0.3, 0.4]},
+      {"id": 2, "name": "order-service", "type": "compute", "features": [0.3, 0.4, 0.5]},
+      {"id": 3, "name": "payment-service", "type": "compute", "features": [0.4, 0.5, 0.6]},
+      {"id": 4, "name": "inventory-service", "type": "compute", "features": [0.5, 0.6, 0.7]},
+      {"id": 5, "name": "shipping-service", "type": "compute", "features": [0.6, 0.7, 0.8]},
+      {"id": 6, "name": "notification-service", "type": "compute", "features": [0.7, 0.8, 0.9]},
+      {"id": 7, "name": "user-db", "type": "database", "features": [0.8, 0.9, 1.0]},
+      {"id": 8, "name": "order-db", "type": "database", "features": [0.9, 1.0, 0.1]},
+      {"id": 9, "name": "redis-cache", "type": "cache", "features": [1.0, 0.1, 0.2]},
+      {"id": 10, "name": "rabbitmq", "type": "queue", "features": [0.1, 0.3, 0.5]}
+    ],
+    "edges": [
+      {"source": 0, "target": 1, "type": 0},
+      {"source": 0, "target": 2, "type": 0},
+      {"source": 1, "target": 7, "type": 0},
+      {"source": 1, "target": 9, "type": 0},
+      {"source": 2, "target": 3, "type": 0},
+      {"source": 2, "target": 4, "type": 0},
+      {"source": 2, "target": 8, "type": 0},
+      {"source": 3, "target": 10, "type": 1},
+      {"source": 4, "target": 8, "type": 0},
+      {"source": 5, "target": 10, "type": 1},
+      {"source": 6, "target": 10, "type": 1},
+      {"source": 10, "target": 5, "type": 1},
+      {"source": 10, "target": 6, "type": 1}
+    ],
+    "affected_nodes": [2, 3, 4, 8],
+    "root_cause": 8,
+    "metrics_evidence": [0.9, 0.8, 0.7, 0.6, 0.5],
+    "log_evidence": [0.8, 0.7, 0.6, 0.5, 0.4],
+    "trace_evidence": [0.7, 0.6, 0.5, 0.4, 0.3],
+    "description": "Database connection pool exhaustion in order-db causing order service failures"
+  },
+  {
+    "nodes": [
+      {"id": 0, "name": "frontend", "type": "api", "features": [0.2, 0.3, 0.4]},
+      {"id": 1, "name": "auth-service", "type": "compute", "features": [0.3, 0.4, 0.5]},
+      {"id": 2, "name": "product-service", "type": "compute", "features": [0.4, 0.5, 0.6]},
+      {"id": 3, "name": "cart-service", "type": "compute", "features": [0.5, 0.6, 0.7]},
+      {"id": 4, "name": "checkout-service", "type": "compute", "features": [0.6, 0.7, 0.8]},
+      {"id": 5, "name": "product-db", "type": "database", "features": [0.7, 0.8, 0.9]},
+      {"id": 6, "name": "session-cache", "type": "cache", "features": [0.8, 0.9, 1.0]}
+    ],
+    "edges": [
+      {"source": 0, "target": 1, "type": 0},
+      {"source": 0, "target": 2, "type": 0},
+      {"source": 0, "target": 3, "type": 0},
+      {"source": 1, "target": 6, "type": 0},
+      {"source": 2, "target": 5, "type": 0},
+      {"source": 3, "target": 4, "type": 0},
+      {"source": 4, "target": 2, "type": 0}
+    ],
+    "affected_nodes": [0, 1, 6],
+    "root_cause": 6,
+    "metrics_evidence": [0.85, 0.75, 0.65, 0.55, 0.45],
+    "log_evidence": [0.9, 0.8, 0.7, 0.6, 0.5],
+    "trace_evidence": [0.8, 0.7, 0.6, 0.5, 0.4],
+    "description": "Redis cache memory exhaustion causing authentication failures"
+  },
+  {
+    "nodes": [
+      {"id": 0, "name": "load-balancer", "type": "api", "features": [0.1, 0.2, 0.3]},
+      {"id": 1, "name": "web-server-1", "type": "compute", "features": [0.2, 0.3, 0.4]},
+      {"id": 2, "name": "web-server-2", "type": "compute", "features": [0.3, 0.4, 0.5]},
+      {"id": 3, "name": "app-server", "type": "compute", "features": [0.4, 0.5, 0.6]},
+      {"id": 4, "name": "db-primary", "type": "database", "features": [0.5, 0.6, 0.7]},
+      {"id": 5, "name": "db-replica", "type": "database", "features": [0.6, 0.7, 0.8]}
+    ],
+    "edges": [
+      {"source": 0, "target": 1, "type": 0},
+      {"source": 0, "target": 2, "type": 0},
+      {"source": 1, "target": 3, "type": 0},
+      {"source": 2, "target": 3, "type": 0},
+      {"source": 3, "target": 4, "type": 0},
+      {"source": 3, "target": 5, "type": 0},
+      {"source": 4, "target": 5, "type": 2}
+    ],
+    "affected_nodes": [3, 4],
+    "root_cause": 4,
+    "metrics_evidence": [0.95, 0.85, 0.75, 0.65, 0.55],
+    "log_evidence": [0.88, 0.78, 0.68, 0.58, 0.48],
+    "trace_evidence": [0.82, 0.72, 0.62, 0.52, 0.42],
+    "description": "Primary database slow query causing application server timeout"
+  }
+]

@@ -1,0 +1,41 @@
+# GraphRCA-Chorus Requirements
+# Python 3.9+ required
+
+# Core Deep Learning
+torch>=2.0.0
+torch-geometric>=2.3.0
+transformers>=4.35.0
+
+# Llama-3 and LoRA
+peft>=0.6.0
+accelerate>=0.24.0
+bitsandbytes>=0.41.0
+
+# Vector Database for RAG
+faiss-cpu>=1.7.4
+chromadb>=0.4.0
+
+# Graph Processing
+networkx>=3.1
+scipy>=1.11.0
+numpy>=1.24.0
+
+# Data Processing
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Logging and Configuration
+pyyaml>=6.0
+loguru>=0.7.0
+tqdm>=4.66.0
+
+# API and Server
+openai>=1.3.0
+requests>=2.31.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Testing
+pytest>=7.4.0

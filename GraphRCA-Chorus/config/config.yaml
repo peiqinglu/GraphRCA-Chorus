@@ -1,0 +1,93 @@
+# GraphRCA-Chorus Configuration File
+
+# Model Configuration
+model:
+  llm_name: "meta-llama/Meta-Llama-3-8B"
+  hidden_dim: 256
+  num_heads: 4
+  num_layers: 3
+  dropout: 0.1
+
+# LoRA Configuration
+lora:
+  r_total: 32
+  r_shared: 16
+  r_task: 16
+  lora_alpha: 64
+  lora_dropout: 0.1
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+
+# Graph-Transformer Configuration
+graph_transformer:
+  num_edge_types: 5  # sync_call, async_msg, shared_resource, temporal, causal
+  edge_dim: 64
+  use_residual: true
+  use_edge_features: true
+
+# Agent Configuration
+agent:
+  num_agents: 5
+  agent_types: ["metrics", "logs", "traces", "topology", "coordinator"]
+  belief_update_rate: 0.1
+  min_retention_threshold: 0.1
+
+# Choreographed Communication
+communication:
+  bandwidth_budget: 100
+  message_throttle_enabled: true
+  priority_based_sampling: true
+
+# RAG Configuration
+rag:
+  vector_db_path: "./data/vector_store"
+  embedding_dim: 768
+  lambda_weight: 0.5
+  top_k_retrieval: 10
+  use_learned_metric: true
+
+# Contrastive Learning
+contrastive:
+  temperature: 0.07
+  use_graph_augmentation: true
+  preserve_topology: true
+
+# Experience Replay
+experience_replay:
+  buffer_size: 10000
+  alpha: 0.6  # prioritization exponent
+  beta_start: 0.4
+  beta_end: 1.0
+  beta_annealing_steps: 100000
+
+# Consensus Mechanism
+consensus:
+  max_iterations: 10
+  convergence_threshold: 0.01
+  adaptive_weight_update: true
+
+# Training Configuration
+training:
+  batch_size: 16
+  learning_rate: 1e-4
+  num_epochs: 50
+  warmup_steps: 1000
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+
+# Inference Configuration
+inference:
+  max_reasoning_steps: 5
+  temperature: 0.7
+  top_p: 0.9
+
+# Data Configuration
+data:
+  train_ticket_path: "./data/train_ticket"
+  online_boutique_path: "./data/online_boutique"
+  sock_shop_path: "./data/sock_shop"
+
+# Logging
+logging:
+  level: "INFO"
+  save_dir: "./logs"
+  tensorboard: true
